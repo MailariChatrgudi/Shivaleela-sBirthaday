@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141013" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Happy Birthday</title>
+
+  <!-- Warm celebratory typography: Pacifico for script headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Mogra&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Lightweight ambient sparkles layer for the hero and gentle celebration feel -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="hero" aria-label="Birthday greeting">
+      <canvas id="heroAsciiCanvas" class="hero-ascii-canvas" aria-hidden="true"></canvas>
+
+      <!-- Fallback plain photo shown automatically if canvas is unavailable -->
+      <picture>
+        <source
+          media="(min-width: 768px) and (orientation: landscape)"
+          srcset="assets/photos/1000074922-01.jpg"
+        />
+        <img
+          id="heroPhoto"
+          src="assets/photos/20251220_184932.jpg"
+          alt="Close-up portrait of Shivaleela smiling warmly"
+          class="hero-img hero-fallback-img"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </picture>
+
+      <div class="hero-scanlines" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-sparkles" id="heroSparkles" aria-hidden="true"></div>
+
+      <button
+        id="heroReplayBtn"
+        type="button"
+        class="hero-replay-btn"
+        aria-label="Replay portrait animation"
+      >
+        Replay <span aria-hidden="true">↻</span>
+      </button>
+
+      <div class="hero-caption-band">
+        <div class="hero-content">
+          <h1 class="hero-title">Happy Birthday</h1>
+          <p class="hero-subline">Shivaleela ✦ this one's for you..</p>
+        </div>
+
+        <a href="#wishes" class="scroll-hint" aria-label="Scroll to birthday wishes">
+          <span>Scroll</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BIRTHDAY WISHES -->
+    <section id="wishes" class="section wishes-section" aria-labelledby="wishesHeading">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-kicker">From the heart</p>
+          <h2 id="wishesHeading" class="section-title">Wishes for you</h2>
+        </header>
+
+        <div
+          id="wishesTrack"
+          class="wishes-track"
+          role="region"
+          aria-label="Birthday wishes"
+          tabindex="0"
+        ></div>
+
+        <div
+          id="wishesDots"
+          class="wishes-dots"
+          role="tablist"
+          aria-label="Choose a birthday wish"
+        ></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MEMORIES -->
+    <section id="memories" class="section memories-section" aria-labelledby="memoriesHeading">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-kicker">Snapshots we treasure</p>
+          <h2 id="memoriesHeading" class="section-title">Our memories</h2>
+        </header>
+
+        <div id="memoriesGrid" class="memories-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FINAL MESSAGE -->
+    <section id="final" class="final-section" aria-labelledby="finalHeading">
+      <div class="final-glow" aria-hidden="true"></div>
+      <div class="final-card" data-reveal>
+        <p class="section-kicker">Today and always</p>
+        <h2 id="finalHeading" class="final-title">Happy Birthday, Sister.</h2>
+        <p id="finalBody" class="final-body">
+          Here's to you, today and always. Thank you for filling our lives with warmth, laughter, and love.
+        </p>
+        <p id="finalSignoff" class="final-signoff">With all my love</p>
+
+        <button id="celebrateBtn" type="button" class="celebrate-btn">
+          Celebrate
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FULL-SCREEN PHOTO LIGHTBOX -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Memory photo viewer"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+
+    <div class="lightbox-stage">
+      <button
+        id="lightboxClose"
+        type="button"
+        class="lightbox-btn lightbox-close"
+        aria-label="Close photo viewer"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <button
+        id="lightboxPrev"
+        type="button"
+        class="lightbox-btn lightbox-nav lightbox-prev"
+        aria-label="Previous photo"
+      >
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+        <figcaption class="lightbox-caption">
+          <span id="lightboxAlt" class="lightbox-alt"></span>
+          <span id="lightboxCounter" class="lightbox-counter"></span>
+        </figcaption>
+      </figure>
+
+      <button
+        id="lightboxNext"
+        type="button"
+        class="lightbox-btn lightbox-nav lightbox-next"
+        aria-label="Next photo"
+      >
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="animated-ascii.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
